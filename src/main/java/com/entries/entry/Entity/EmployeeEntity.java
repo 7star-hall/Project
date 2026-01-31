@@ -1,10 +1,13 @@
 package com.entries.entry.Entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -14,10 +17,10 @@ public class EmployeeEntity {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "empid")
-	private Long empid;
+	private Long id;
 	
-	@Column
-	private String ename;
+	@Column(name = "ename")
+	private String name;
 	
 	@Column
 	private String dept;
@@ -28,20 +31,24 @@ public class EmployeeEntity {
 	@Column
 	private String gender;
 	
+//	@OneToOne(cascade = CascadeType.ALL)
+//	@JoinColumn(name = "fk_dept_id")
+//	private DepartmentEntity department;
+	
 	public Long getEmpid() {
-		return empid;
+		return id;
 	}
 
 	public void setEmpid(Long empid) {
-		this.empid = empid;
+		this.id = empid;
 	}
 
 	public String getEname() {
-		return ename;
+		return name;
 	}
 
 	public void setEname(String ename) {
-		this.ename = ename;
+		this.name = ename;
 	}
 
 	public String getDept() {

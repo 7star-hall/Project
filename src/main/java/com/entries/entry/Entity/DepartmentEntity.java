@@ -1,9 +1,13 @@
 package com.entries.entry.Entity;
 
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -13,28 +17,31 @@ public class DepartmentEntity {
 	@jakarta.persistence.Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "deptid")
-	private Long deptid;
+	private Long id;
 	
-	@Column
-	private String dname;
+	@Column(nullable = false, name = "dept")
+	private String name;
 	
 	@Column
 	private String location;
+	
+//	 @OneToMany(mappedBy = "EmployeeEntity", cascade = CascadeType.ALL)
+//	 private List<EmployeeEntity> employees;
 
 	public Long getDeptid() {
-		return deptid;
+		return id;
 	}
 
 	public void setDeptid(Long deptid) {
-		this.deptid = deptid;
+		this.id = deptid;
 	}
 
 	public String getDname() {
-		return dname;
+		return name;
 	}
 
-	public void setDname(String dname) {
-		this.dname = dname;
+	public void setDname(String name) {
+		this.name = name;
 	}
 
 	public String getLocation() {
